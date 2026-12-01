@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <defs>
+    <style>
+      .title { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; fill: #0f172a; }
+      .subtitle { font-family: 'Inter', sans-serif; font-size: 14px; fill: #64748b; }
+      .swimlane-title { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .act-text { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+      .act-sub { font-family: 'Inter', sans-serif; font-size: 10.5px; fill: #64748b; text-anchor: middle; }
+      .decision-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .edge-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; fill: #ea580c; }
+    </style>
+    <marker id="act-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="act-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ea580c" />
+    </marker>
+    <marker id="act-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <filter id="act-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="25" y="25" width="1550" height="1150" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Header -->
+  <g transform="translate(60, 75)">
+    <rect x="0" y="0" width="8" height="38" rx="4" fill="#059669" />
+    <text x="24" y="22" class="title">UML ACTIVITY DIAGRAM ALUR INGESTI, PENGAJUAN &amp; KURASI</text>
+    <text x="24" y="38" class="subtitle">Aktivitas Partisi Mahasiswa Kontributor, Mesin Klien, Edge API, dan Kurator Laboratorium</text>
+  </g>
+
+  <!-- SWIMLANES (4 Partitions) -->
+  <!-- Lane 1: Mahasiswa Kontributor (x=60 to 420, width=360) -->
+  <rect x="60" y="130" width="360" height="1010" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="60" y="130" width="360" height="42" fill="#1e293b" />
+  <text x="240" y="156" class="swimlane-title">Mahasiswa (Kontributor)</text>
+
+  <!-- Lane 2: Client-side Engine (x=420 to 800, width=380) -->
+  <rect x="420" y="130" width="380" height="1010" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="420" y="130" width="380" height="42" fill="#0f172a" />
+  <text x="610" y="156" class="swimlane-title">Frontend Engine (Astro/Mammoth)</text>
+
+  <!-- Lane 3: Cloudflare Edge & D1 (x=800 to 1180, width=380) -->
+  <rect x="800" y="130" width="380" height="1010" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="800" y="130" width="380" height="42" fill="#ea580c" />
+  <text x="990" y="156" class="swimlane-title">Cloudflare Edge &amp; D1 Database</text>
+
+  <!-- Lane 4: Kurator / Admin (x=1180 to 1540, width=360) -->
+  <rect x="1180" y="130" width="360" height="1010" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="1180" y="130" width="360" height="42" fill="#047857" />
+  <text x="1360" y="156" class="swimlane-title">Kurator / Asisten Lab</text>
+
+  <!-- WORKFLOW STEPS -->
+  <!-- 1. Start Node in Lane 1 -->
+  <circle cx="240" cy="210" r="14" fill="#0f172a" />
+  <path d="M 240 224 L 240 260" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+
+  <!-- Action: Seret berkas -->
+  <g transform="translate(130, 260)" filter="url(#act-shadow)">
+    <rect width="220" height="55" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="110" y="24" class="act-text">Drag-and-Drop Berkas</text>
+    <text x="110" y="42" class="act-sub">Format .docx, .pdf, atau .md</text>
+  </g>
+  <path d="M 350 287 L 500 287" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+
+  <!-- Lane 2: Deteksi format berkas -->
+  <g transform="translate(500, 260)" filter="url(#act-shadow)">
+    <rect width="220" height="55" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="110" y="24" class="act-text">Baca File Header Sisi Klien</text>
+    <text x="110" y="42" class="act-sub">FileReader ArrayBuffer</text>
+  </g>
+  <path d="M 610 315 L 610 355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+
+  <!-- Lane 2: Decision Tipe Berkas -->
+  <g transform="translate(545, 355)">
+    <polygon points="65,0 130,35 65,70 0,35" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+    <text x="65" y="38" class="decision-text">Tipe Berkas?</text>
+  </g>
+
+  <!-- Path if Word (.docx) -->
+  <path d="M 545 390 L 480 390 L 480 460" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+  <text x="495" y="380" class="edge-label">.docx</text>
+  <g transform="translate(380, 460)" filter="url(#act-shadow)">
+    <rect width="200" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="100" y="22" class="act-text">Ekstraksi Mammoth.js</text>
+    <text x="100" y="38" class="act-sub">Konversi Word ke Markdown</text>
+  </g>
+
+  <!-- Path if Markdown (.md) -->
+  <path d="M 675 390 L 740 390 L 740 460" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+  <text x="690" y="380" class="edge-label">.md / .txt</text>
+  <g transform="translate(640, 460)" filter="url(#act-shadow)">
+    <rect width="200" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="100" y="22" class="act-text">Ekstraksi Frontmatter</text>
+    <text x="100" y="38" class="act-sub">Auto-fill Judul &amp; Topik</text>
+  </g>
+
+  <!-- Join Bar -->
+  <line x1="460" y1="545" x2="760" y2="545" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+  <path d="M 480 510 L 480 545" fill="none" stroke="#475569" stroke-width="2" />
+  <path d="M 740 510 L 740 545" fill="none" stroke="#475569" stroke-width="2" />
+  <path d="M 610 545 L 610 575" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+
+  <!-- Lane 2: Render Live Preview -->
+  <g transform="translate(500, 575)" filter="url(#act-shadow)">
+    <rect width="220" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="110" y="22" class="act-text">Render Pratinjau Naskah</text>
+    <text x="110" y="38" class="act-sub">Tab Live Preview &amp; Editor</text>
+  </g>
+  <path d="M 500 600 L 350 600" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+
+  <!-- Lane 1: Verifikasi & Submit -->
+  <g transform="translate(130, 575)" filter="url(#act-shadow)">
+    <rect width="220" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="110" y="22" class="act-text">Lengkapi NIM &amp; Prodi</text>
+    <text x="110" y="38" class="act-sub">Tekan Tombol "Ajukan Catatan"</text>
+  </g>
+  <path d="M 240 625 L 240 670 L 890 670" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#act-arrow-orange)" />
+  <text x="320" y="660" class="edge-label">POST /api/submissions</text>
+
+  <!-- Lane 3: Edge Validation -->
+  <g transform="translate(890, 645)" filter="url(#act-shadow)">
+    <rect width="220" height="50" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+    <text x="110" y="22" class="act-text" fill="#9a3412">Validasi Skema di Edge</text>
+    <text x="110" y="38" class="act-sub">Pages Functions V8 Isolate</text>
+  </g>
+  <path d="M 1000 695 L 1000 735" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#act-arrow-orange)" />
+
+  <!-- Lane 3: Generate Ticket & Store D1 -->
+  <g transform="translate(890, 735)" filter="url(#act-shadow)">
+    <rect width="220" height="60" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+    <text x="110" y="22" class="act-text" fill="#9a3412">Terbitkan Tiket KTK-XXXX</text>
+    <text x="110" y="38" class="act-sub">Simpan ke Basis Data D1</text>
+    <text x="110" y="52" class="act-sub">(Status: pending_review)</text>
+  </g>
+
+  <!-- Parallel fork: Ticket to Mahasiswa, Queue to Curator -->
+  <line x1="860" y1="835" x2="1400" y2="835" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+  <path d="M 1000 795 L 1000 835" fill="none" stroke="#ea580c" stroke-width="2" />
+
+  <!-- Branch to Mahasiswa: Display Ticket -->
+  <path d="M 880 835 L 880 870 L 350 870" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+  <g transform="translate(130, 845)" filter="url(#act-shadow)">
+    <rect width="220" height="50" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+    <text x="110" y="22" class="act-text" fill="#166534">Terima Bukti Tiket KTK</text>
+    <text x="110" y="38" class="act-sub">Pelacakan Status Pengajuan</text>
+  </g>
+
+  <!-- Branch to Kurator: Review Queue -->
+  <path d="M 1360 835 L 1360 870" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#act-arrow-green)" />
+  <g transform="translate(1250, 870)" filter="url(#act-shadow)">
+    <rect width="220" height="50" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+    <text x="110" y="22" class="act-text" fill="#14532d">Periksa Antrean Moderasi</text>
+    <text x="110" y="38" class="act-sub">Verifikasi Kualitas &amp; Orisinalitas</text>
+  </g>
+  <path d="M 1360 920 L 1360 955" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#act-arrow-green)" />
+
+  <!-- Lane 4: Decision Persetujuan Kurator -->
+  <g transform="translate(1295, 955)">
+    <polygon points="65,0 130,35 65,70 0,35" fill="#ffffff" stroke="#047857" stroke-width="1.8" />
+    <text x="65" y="38" class="decision-text">Disetujui?</text>
+  </g>
+
+  <!-- Rejection Path -->
+  <path d="M 1425 990 L 1500 990 L 1500 1080 L 1000 1080" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#act-arrow)" />
+  <text x="1440" y="980" class="edge-label" fill="#dc2626">[Tidak/Revisi]</text>
+
+  <!-- Approval Path to Edge D1 -->
+  <path d="M 1295 990 L 1110 990" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#act-arrow-green)" />
+  <text x="1170" y="980" class="edge-label" fill="#059669">[Ya/Lolos]</text>
+
+  <!-- Lane 3: Publish to D1 & Edge Catalog -->
+  <g transform="translate(890, 965)" filter="url(#act-shadow)">
+    <rect width="220" height="55" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+    <text x="110" y="24" class="act-text" fill="#166534">Update D1 (published)</text>
+    <text x="110" y="42" class="act-sub">Katalog Publik &amp; Knowledge Graph</text>
+  </g>
+  <path d="M 1000 1020 L 1000 1055" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#act-arrow)" />
+
+  <!-- Final Node (Double Circle) -->
+  <circle cx="1000" cy="1080" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="1000" cy="1080" r="8" fill="#0f172a" />
+
+</svg>

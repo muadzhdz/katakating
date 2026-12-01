@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100">
+  <defs>
+    <style>
+      .title { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; fill: #0f172a; }
+      .subtitle { font-family: 'Inter', sans-serif; font-size: 14px; fill: #64748b; }
+      .boundary-title { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .actor-label { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .actor-sub { font-family: 'Inter', sans-serif; font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .uc-text { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+      .uc-id { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #64748b; text-anchor: middle; }
+      .stereotype { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-style: italic; fill: #ea580c; text-anchor: middle; }
+      .stereotype-ext { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-style: italic; fill: #0284c7; text-anchor: middle; }
+    </style>
+    <marker id="uc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="uc-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ea580c" />
+    </marker>
+    <marker id="uc-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7" />
+    </marker>
+    <filter id="uc-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.04" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="25" y="25" width="1550" height="1050" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Header -->
+  <g transform="translate(60, 75)">
+    <rect x="0" y="0" width="8" height="38" rx="4" fill="#0284c7" />
+    <text x="24" y="22" class="title">UML USE CASE DIAGRAM SISTEM REPOSITORI KATAKATING</text>
+    <text x="24" y="38" class="subtitle">Pemetaan Fungsionalitas Pengguna Umum, Kontributor Naskah, dan Kurator Laboratorium</text>
+  </g>
+
+  <!-- System Boundary Box -->
+  <g transform="translate(360, 140)">
+    <rect width="880" height="900" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,4" />
+    <rect x="0" y="0" width="880" height="40" rx="12" fill="#f1f5f9" />
+    <rect x="0" y="25" width="880" height="15" fill="#f1f5f9" />
+    <text x="24" y="26" class="boundary-title">Batasan Sistem: Platform Repositori &amp; Panduan Praktikum KataKating</text>
+  </g>
+
+  <!-- ACTORS (Left) -->
+  <!-- Actor 1: Mahasiswa / Pembaca -->
+  <g transform="translate(180, 290)">
+    <!-- Stick Figure -->
+    <circle cx="0" cy="-45" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+    <line x1="0" y1="-29" x2="0" y2="15" stroke="#0f172a" stroke-width="2.5" />
+    <line x1="-30" y1="-12" x2="30" y2="-12" stroke="#0f172a" stroke-width="2.5" />
+    <line x1="0" y1="15" x2="-22" y2="52" stroke="#0f172a" stroke-width="2.5" />
+    <line x1="0" y1="15" x2="22" y2="52" stroke="#0f172a" stroke-width="2.5" />
+    <text x="0" y="78" class="actor-label">Mahasiswa</text>
+    <text x="0" y="96" class="actor-sub">(Pengguna / Pembaca)</text>
+  </g>
+
+  <!-- Actor 2: Mahasiswa Kontributor -->
+  <g transform="translate(180, 710)">
+    <!-- Stick Figure -->
+    <circle cx="0" cy="-45" r="16" fill="#ffffff" stroke="#ea580c" stroke-width="2.5" />
+    <line x1="0" y1="-29" x2="0" y2="15" stroke="#ea580c" stroke-width="2.5" />
+    <line x1="-30" y1="-12" x2="30" y2="-12" stroke="#ea580c" stroke-width="2.5" />
+    <line x1="0" y1="15" x2="-22" y2="52" stroke="#ea580c" stroke-width="2.5" />
+    <line x1="0" y1="15" x2="22" y2="52" stroke="#ea580c" stroke-width="2.5" />
+    <text x="0" y="78" class="actor-label" fill="#c2410c">Kontributor</text>
+    <text x="0" y="96" class="actor-sub">(Penulis Naskah)</text>
+  </g>
+
+  <!-- Actor 3: Kurator / Admin Lab (Right) -->
+  <g transform="translate(1420, 520)">
+    <!-- Stick Figure -->
+    <circle cx="0" cy="-45" r="16" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+    <line x1="0" y1="-29" x2="0" y2="15" stroke="#059669" stroke-width="2.5" />
+    <line x1="-30" y1="-12" x2="30" y2="-12" stroke="#059669" stroke-width="2.5" />
+    <line x1="0" y1="15" x2="-22" y2="52" stroke="#059669" stroke-width="2.5" />
+    <line x1="0" y1="15" x2="22" y2="52" stroke="#059669" stroke-width="2.5" />
+    <text x="0" y="78" class="actor-label" fill="#047857">Kurator Lab</text>
+    <text x="0" y="96" class="actor-sub">(Admin / Asisten)</text>
+  </g>
+
+  <!-- USE CASES OVALS -->
+  <!-- UC-01: Cari & Jelajah Katalog -->
+  <g transform="translate(560, 220)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="145" ry="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id">UC-01</text>
+    <text x="0" y="10" class="uc-text">Menjelajah Katalog &amp; Filter Prodi</text>
+  </g>
+
+  <!-- UC-02: Baca Naskah & Copy Kode -->
+  <g transform="translate(560, 310)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="145" ry="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id">UC-02</text>
+    <text x="0" y="10" class="uc-text">Membaca Naskah &amp; Salin Sintaks</text>
+  </g>
+
+  <!-- UC-03: Putar Neural Audio TTS (Extend UC-02) -->
+  <g transform="translate(980, 260)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="155" ry="34" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id" fill="#0369a1">UC-03</text>
+    <text x="0" y="10" class="uc-text" fill="#0c4a6e">Mendengarkan Neural Audio (TTS)</text>
+  </g>
+
+  <!-- UC-04: Eksplorasi Knowledge Graph -->
+  <g transform="translate(560, 400)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="145" ry="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id">UC-04</text>
+    <text x="0" y="10" class="uc-text">Eksplorasi Graf Pengetahuan</text>
+  </g>
+
+  <!-- UC-05: Unduh Template Praktikum -->
+  <g transform="translate(560, 490)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="145" ry="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id">UC-05</text>
+    <text x="0" y="10" class="uc-text">Mengunduh Format Template (.md/.docx)</text>
+  </g>
+
+  <!-- UC-06: Unggah Dokumen Praktikum -->
+  <g transform="translate(560, 630)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="145" ry="34" fill="#fff7ed" stroke="#fdba74" stroke-width="2" />
+    <text x="0" y="-8" class="uc-id" fill="#c2410c">UC-06</text>
+    <text x="0" y="10" class="uc-text" fill="#7c2d12">Mengunggah Berkas Praktikum</text>
+  </g>
+
+  <!-- UC-07: Ekstraksi Otomatis Dokumen (Include UC-06) -->
+  <g transform="translate(980, 580)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="155" ry="34" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id" fill="#9a3412">UC-07</text>
+    <text x="0" y="10" class="uc-text" fill="#7c2d12">Ekstraksi Dokumen (Mammoth.js)</text>
+  </g>
+
+  <!-- UC-08: Penerbitan & Cek Tiket KTK (Include UC-06) -->
+  <g transform="translate(980, 680)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="155" ry="34" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id" fill="#9a3412">UC-08</text>
+    <text x="0" y="10" class="uc-text" fill="#7c2d12">Penerbitan &amp; Pelacakan Tiket KTK</text>
+  </g>
+
+  <!-- UC-09: Tinjau Antrean Pengajuan (Review Queue) -->
+  <g transform="translate(980, 790)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="155" ry="34" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+    <text x="0" y="-8" class="uc-id" fill="#15803d">UC-09</text>
+    <text x="0" y="10" class="uc-text" fill="#14532d">Meninjau Antrean Naskah Masuk</text>
+  </g>
+
+  <!-- UC-10: Verifikasi & Publikasi Naskah -->
+  <g transform="translate(980, 890)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="155" ry="34" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+    <text x="0" y="-8" class="uc-id" fill="#15803d">UC-10</text>
+    <text x="0" y="10" class="uc-text" fill="#14532d">Verifikasi &amp; Persetujuan Naskah</text>
+  </g>
+
+  <!-- UC-11: Sinkronisasi Basis Data Cloudflare D1 (Include UC-10) -->
+  <g transform="translate(560, 930)" filter="url(#uc-shadow)">
+    <ellipse cx="0" cy="0" rx="145" ry="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+    <text x="0" y="-8" class="uc-id">UC-11</text>
+    <text x="0" y="10" class="uc-text">Sinkronisasi Basis Data Edge D1</text>
+  </g>
+
+  <!-- ASSOCIATIONS (Lines) -->
+  <!-- Mahasiswa to UC-01, 02, 04, 05 -->
+  <line x1="220" y1="280" x2="415" y2="225" stroke="#64748b" stroke-width="1.8" />
+  <line x1="220" y1="290" x2="415" y2="310" stroke="#64748b" stroke-width="1.8" />
+  <line x1="220" y1="300" x2="415" y2="400" stroke="#64748b" stroke-width="1.8" />
+  <line x1="220" y1="310" x2="415" y2="480" stroke="#64748b" stroke-width="1.8" />
+
+  <!-- Kontributor to UC-06 & Generalize from Mahasiswa -->
+  <line x1="220" y1="710" x2="415" y2="635" stroke="#ea580c" stroke-width="2" />
+  <line x1="220" y1="720" x2="825" y2="685" stroke="#ea580c" stroke-width="1.8" />
+  <!-- Generalization Kontributor is a Mahasiswa -->
+  <path d="M 180 630 L 180 390" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="180,375 174,390 186,390" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+
+  <!-- Kurator to UC-09, UC-10 -->
+  <line x1="1380" y1="520" x2="1135" y2="785" stroke="#059669" stroke-width="2" />
+  <line x1="1380" y1="530" x2="1135" y2="885" stroke="#059669" stroke-width="2" />
+
+  <!-- STEREOTYPES (<<include>> and <<extend>>) -->
+  <!-- UC-03 extends UC-02 -->
+  <path d="M 825 285 L 705 305" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#uc-arrow-blue)" />
+  <text x="765" y="285" class="stereotype-ext">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- UC-06 includes UC-07 -->
+  <path d="M 705 615 L 825 590" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#uc-arrow-orange)" />
+  <text x="765" y="595" class="stereotype">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- UC-06 includes UC-08 -->
+  <path d="M 705 645 L 825 670" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#uc-arrow-orange)" />
+  <text x="765" y="670" class="stereotype">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- UC-10 includes UC-11 -->
+  <path d="M 835 905 L 705 925" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#uc-arrow)" />
+  <text x="770" y="910" class="stereotype" fill="#059669">&lt;&lt;include&gt;&gt;</text>
+
+</svg>

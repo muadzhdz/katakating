@@ -13,6 +13,8 @@
     "build": "node scripts/generate-audio.mjs && node scripts/generate-og.mjs && astro build",
     "preview": "astro preview",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name katakating --commit-dirty=true",
+    "slides": "marp --html --bespoke.transition presentation/presentation.md -o presentation/index.html",
+    "slides:watch": "marp --html --bespoke.transition -w presentation/presentation.md -o presentation/index.html",
     "astro": "astro",
     "test": "node --test test/catalog.test.js",
     "validate": "npm run build && npm test"

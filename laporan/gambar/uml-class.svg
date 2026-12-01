@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100">
+  <defs>
+    <style>
+      .title { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; fill: #0f172a; }
+      .subtitle { font-family: 'Inter', sans-serif; font-size: 14px; fill: #64748b; }
+      .class-name { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .class-name-dark { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .class-sub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #94a3b8; text-anchor: middle; }
+      .code-attr { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; fill: #1e293b; }
+      .code-meth { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; fill: #0f766e; }
+      .mult { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; fill: #475569; }
+      .rel-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; fill: #64748b; text-anchor: middle; }
+    </style>
+    <marker id="class-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <filter id="cls-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="25" y="25" width="1550" height="1050" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Header -->
+  <g transform="translate(60, 75)">
+    <rect x="0" y="0" width="8" height="38" rx="4" fill="#6366f1" />
+    <text x="24" y="22" class="title">UML CLASS DIAGRAM STRUKTUR ENTITAS &amp; KOMPONEN SISTEM</text>
+    <text x="24" y="38" class="subtitle">Diagram Kelas Terstruktur: Entitas Naskah, Alur Pengajuan, Mesin Ekstraksi Klien, dan Layanan Aksesibilitas</text>
+  </g>
+
+  <!-- CLASS 1: User (Abstract Base) -->
+  <g transform="translate(60, 160)" filter="url(#cls-shadow)">
+    <rect width="280" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="0" y="0" width="280" height="42" rx="8" fill="#334155" />
+    <rect x="0" y="25" width="280" height="17" fill="#334155" />
+    <text x="140" y="20" class="class-sub">&lt;&lt;abstract&gt;&gt;</text>
+    <text x="140" y="36" class="class-name">UserAccount</text>
+    
+    <!-- Attributes -->
+    <text x="14" y="65" class="code-attr">+ id: String</text>
+    <text x="14" y="83" class="code-attr">+ nim: String</text>
+    <text x="14" y="101" class="code-attr">+ fullName: String</text>
+    <text x="14" y="119" class="code-attr">+ prodi: String</text>
+    <line x1="0" y1="130" x2="280" y2="130" stroke="#e2e8f0" stroke-width="1" />
+    
+    <!-- Methods -->
+    <text x="14" y="152" class="code-meth">+ getRole(): UserRole</text>
+    <text x="14" y="172" class="code-meth">+ validateIdentity(): Boolean</text>
+  </g>
+
+  <!-- CLASS 2: Contributor (Subclass of User) -->
+  <g transform="translate(60, 410)" filter="url(#cls-shadow)">
+    <rect width="280" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="0" y="0" width="280" height="38" rx="8" fill="#ea580c" />
+    <rect x="0" y="22" width="280" height="16" fill="#ea580c" />
+    <text x="140" y="25" class="class-name">StudentContributor</text>
+    
+    <text x="14" y="62" class="code-attr">+ totalUploads: Integer</text>
+    <text x="14" y="80" class="code-attr">+ reputationScore: Integer</text>
+    <line x1="0" y1="92" x2="280" y2="92" stroke="#e2e8f0" stroke-width="1" />
+    
+    <text x="14" y="114" class="code-meth">+ submitDocument(doc: File): Ticket</text>
+    <text x="14" y="134" class="code-meth">+ trackSubmission(id: String): Status</text>
+    <text x="14" y="154" class="code-meth">+ getMyGuides(): List&lt;Guide&gt;</text>
+  </g>
+  <!-- Inheritance Arrow: Contributor -> User -->
+  <line x1="200" y1="410" x2="200" y2="368" stroke="#475569" stroke-width="1.8" />
+  <polygon points="200,352 193,368 207,368" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+
+  <!-- CLASS 3: Curator (Subclass of User) -->
+  <g transform="translate(60, 640)" filter="url(#cls-shadow)">
+    <rect width="280" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="0" y="0" width="280" height="38" rx="8" fill="#047857" />
+    <rect x="0" y="22" width="280" height="16" fill="#047857" />
+    <text x="140" y="25" class="class-name">LabCurator</text>
+    
+    <text x="14" y="62" class="code-attr">+ curatorLevel: String</text>
+    <text x="14" y="80" class="code-attr">+ assignedProdi: String</text>
+    <line x1="0" y1="92" x2="280" y2="92" stroke="#e2e8f0" stroke-width="1" />
+    
+    <text x="14" y="114" class="code-meth">+ reviewQueue(): List&lt;Submission&gt;</text>
+    <text x="14" y="134" class="code-meth">+ approve(ticketId, note): Boolean</text>
+    <text x="14" y="154" class="code-meth">+ reject(ticketId, reason): Boolean</text>
+  </g>
+  <!-- Inheritance Arrow: Curator -> User -->
+  <path d="M 120 640 L 120 370" fill="none" stroke="#475569" stroke-width="1.8" />
+  <polygon points="120,352 113,370 127,370" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+
+  <!-- CLASS 4: SubmissionTicket (Central Workflow) -->
+  <g transform="translate(450, 410)" filter="url(#cls-shadow)">
+    <rect width="320" height="260" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="2" />
+    <rect x="0" y="0" width="320" height="42" rx="8" fill="#ffedd5" />
+    <rect x="0" y="25" width="320" height="17" fill="#ffedd5" />
+    <text x="160" y="18" class="class-sub" fill="#c2410c">&lt;&lt;entity / workflow&gt;&gt;</text>
+    <text x="160" y="34" class="class-name-dark">SubmissionTicket</text>
+    
+    <!-- Attributes -->
+    <text x="14" y="65" class="code-attr">+ ticketCode: String [KTK-XXXX]</text>
+    <text x="14" y="83" class="code-attr">+ originalFileName: String</text>
+    <text x="14" y="101" class="code-attr">+ fileFormat: FileType [DOCX|PDF|MD]</text>
+    <text x="14" y="119" class="code-attr">+ rawContentBuffer: ArrayBuffer</text>
+    <text x="14" y="137" class="code-attr">+ parsedMarkdown: Text</text>
+    <text x="14" y="155" class="code-attr">+ status: SubmissionStatus</text>
+    <text x="14" y="173" class="code-attr">+ submittedAt: DateTime</text>
+    <line x1="0" y1="185" x2="320" y2="185" stroke="#fed7aa" stroke-width="1" />
+    
+    <!-- Methods -->
+    <text x="14" y="206" class="code-meth">+ generateTicketCode(): String</text>
+    <text x="14" y="226" class="code-meth">+ persistToD1(): Boolean</text>
+    <text x="14" y="246" class="code-meth">+ transitionState(newStatus): Void</text>
+  </g>
+
+  <!-- Association: Contributor submits SubmissionTicket -->
+  <line x1="340" y1="495" x2="450" y2="495" stroke="#475569" stroke-width="1.8" />
+  <text x="350" y="485" class="mult">1</text>
+  <text x="430" y="485" class="mult">0..*</text>
+  <text x="395" y="515" class="rel-label">mengajukan</text>
+
+  <!-- Association: Curator reviews SubmissionTicket -->
+  <line x1="340" y1="710" x2="520" y2="710" stroke="#475569" stroke-width="1.8" />
+  <line x1="520" y1="710" x2="520" y2="670" stroke="#475569" stroke-width="1.8" />
+  <text x="350" y="700" class="mult">1</text>
+  <text x="535" y="685" class="mult">0..*</text>
+  <text x="430" y="730" class="rel-label">memoderasi</text>
+
+  <!-- CLASS 5: ClientDocumentParser (Utility / Boundary) -->
+  <g transform="translate(450, 160)" filter="url(#cls-shadow)">
+    <rect width="320" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="0" y="0" width="320" height="42" rx="8" fill="#0284c7" />
+    <rect x="0" y="25" width="320" height="17" fill="#0284c7" />
+    <text x="160" y="18" class="class-sub" fill="#e0f2fe">&lt;&lt;client boundary / utility&gt;&gt;</text>
+    <text x="160" y="34" class="class-name">ClientDocumentParser</text>
+    
+    <text x="14" y="65" class="code-attr">+ supportedMimeTypes: List&lt;String&gt;</text>
+    <text x="14" y="83" class="code-attr">+ maxFileSizeBytes: 10485760 (10MB)</text>
+    <line x1="0" y1="95" x2="320" y2="95" stroke="#e2e8f0" stroke-width="1" />
+    
+    <text x="14" y="117" class="code-meth">+ parseDocxMammoth(buf: ArrayBuffer): MD</text>
+    <text x="14" y="137" class="code-meth">+ extractFrontmatterYaml(txt: String): Meta</text>
+    <text x="14" y="157" class="code-meth">+ sanitizeMarkdown(rawMd: String): MD</text>
+    <text x="14" y="177" class="code-meth">+ validateMetadata(meta: Meta): Boolean</text>
+  </g>
+  <!-- Dependency: SubmissionTicket uses ClientDocumentParser -->
+  <line x1="610" y1="360" x2="610" y2="410" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#class-arrow)" />
+  <text x="650" y="385" class="rel-label" fill="#0284c7">&lt;&lt;uses&gt;&gt;</text>
+
+  <!-- CLASS 6: GuideDocument (Published Catalog Entity) -->
+  <g transform="translate(870, 410)" filter="url(#cls-shadow)">
+    <rect width="330" height="280" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="2" />
+    <rect x="0" y="0" width="330" height="42" rx="8" fill="#f0fdf4" />
+    <rect x="0" y="25" width="330" height="17" fill="#f0fdf4" />
+    <text x="165" y="18" class="class-sub" fill="#15803d">&lt;&lt;entity / catalog item&gt;&gt;</text>
+    <text x="165" y="34" class="class-name-dark">GuideDocument</text>
+    
+    <text x="14" y="65" class="code-attr">+ id: String (UUID/Slug)</text>
+    <text x="14" y="83" class="code-attr">+ title: String</text>
+    <text x="14" y="101" class="code-attr">+ category: ScientificOrgan</text>
+    <text x="14" y="119" class="code-attr">+ prodiTags: List&lt;String&gt;</text>
+    <text x="14" y="137" class="code-attr">+ contentMarkdown: Text</text>
+    <text x="14" y="155" class="code-attr">+ authorRefId: String</text>
+    <text x="14" y="173" class="code-attr">+ viewsCount: Integer</text>
+    <text x="14" y="191" class="code-attr">+ publishedAt: DateTime</text>
+    <line x1="0" y1="203" x2="330" y2="203" stroke="#bbf7d0" stroke-width="1" />
+    
+    <text x="14" y="225" class="code-meth">+ renderHtmlAstro(): SafeHtml</text>
+    <text x="14" y="245" class="code-meth">+ generateReadingTime(): Integer</text>
+    <text x="14" y="265" class="code-meth">+ incrementViews(): Void</text>
+  </g>
+
+  <!-- Submission produces GuideDocument -->
+  <line x1="770" y1="520" x2="870" y2="520" stroke="#059669" stroke-width="2" marker-end="url(#class-arrow)" />
+  <text x="785" y="510" class="mult">1</text>
+  <text x="850" y="510" class="mult">1</text>
+  <text x="820" y="540" class="rel-label" fill="#059669">terbit ke</text>
+
+  <!-- CLASS 7: NeuralAudioService (Accessibility Feature) -->
+  <g transform="translate(1260, 230)" filter="url(#cls-shadow)">
+    <rect width="280" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="0" y="0" width="280" height="42" rx="8" fill="#0284c7" />
+    <rect x="0" y="25" width="280" height="17" fill="#0284c7" />
+    <text x="140" y="18" class="class-sub" fill="#e0f2fe">&lt;&lt;service / audio&gt;&gt;</text>
+    <text x="140" y="34" class="class-name">NeuralAudioEngine</text>
+    
+    <text x="14" y="65" class="code-attr">+ synthesisVoice: SpeechVoice</text>
+    <text x="14" y="83" class="code-attr">+ speechRate: Float [0.8 .. 1.5]</text>
+    <text x="14" y="101" class="code-attr">+ isPlaying: Boolean</text>
+    <text x="14" y="119" class="code-attr">+ currentSectionIndex: Integer</text>
+    <line x1="0" y1="131" x2="280" y2="131" stroke="#e2e8f0" stroke-width="1" />
+    
+    <text x="14" y="153" class="code-meth">+ loadArticleText(text): Void</text>
+    <text x="14" y="173" class="code-meth">+ playNarrative(): Void</text>
+    <text x="14" y="193" class="code-meth">+ pauseOrResume(): Void</text>
+  </g>
+  <!-- GuideDocument narrated by AudioService -->
+  <line x1="1200" y1="460" x2="1320" y2="460" stroke="#0284c7" stroke-width="1.8" />
+  <line x1="1320" y1="460" x2="1320" y2="440" stroke="#0284c7" stroke-width="1.8" />
+  <text x="1210" y="450" class="mult">1</text>
+  <text x="1335" y="435" class="mult">0..1</text>
+  <text x="1265" y="480" class="rel-label">disuarakan</text>
+
+  <!-- CLASS 8: KnowledgeGraphEngine (Relational Visualizer) -->
+  <g transform="translate(1260, 560)" filter="url(#cls-shadow)">
+    <rect width="280" height="230" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="0" y="0" width="280" height="42" rx="8" fill="#1e293b" />
+    <rect x="0" y="25" width="280" height="17" fill="#1e293b" />
+    <text x="140" y="18" class="class-sub" fill="#94a3b8">&lt;&lt;graph visualizer&gt;&gt;</text>
+    <text x="140" y="34" class="class-name">KnowledgeGraphCluster</text>
+    
+    <text x="14" y="65" class="code-attr">+ nodes: List&lt;CortexNode&gt;</text>
+    <text x="14" y="83" class="code-attr">+ synapses: List&lt;SynapseEdge&gt;</text>
+    <text x="14" y="101" class="code-attr">+ activeFilterCategory: String</text>
+    <text x="14" y="119" class="code-attr">+ zoomLevel: Float</text>
+    <line x1="0" y1="131" x2="280" y2="131" stroke="#e2e8f0" stroke-width="1" />
+    
+    <text x="14" y="153" class="code-meth">+ calculateLayoutForce(): Void</text>
+    <text x="14" y="173" class="code-meth">+ highlightPrerequisites(id): Void</text>
+    <text x="14" y="193" class="code-meth">+ filterByProdi(prodi): Void</text>
+    <text x="14" y="213" class="code-meth">+ renderCanvas(): Void</text>
+  </g>
+  <!-- GuideDocument mapped into KnowledgeGraph -->
+  <line x1="1200" y1="620" x2="1260" y2="620" stroke="#475569" stroke-width="1.8" />
+  <text x="1210" y="610" class="mult">1..*</text>
+  <text x="1240" y="610" class="mult">1</text>
+  <text x="1230" y="640" class="rel-label">dipetakan</text>
+
+  <!-- CLASS 9: CloudflareD1Driver (Data Access Layer) -->
+  <g transform="translate(660, 780)" filter="url(#cls-shadow)">
+    <rect width="380" height="180" rx="8" fill="#ffffff" stroke="#fed7aa" stroke-width="2" />
+    <rect x="0" y="0" width="380" height="42" rx="8" fill="#ea580c" />
+    <rect x="0" y="25" width="380" height="17" fill="#ea580c" />
+    <text x="190" y="18" class="class-sub" fill="#fff7ed">&lt;&lt;edge database binding / dao&gt;&gt;</text>
+    <text x="190" y="34" class="class-name">CloudflareD1DatabaseDriver</text>
+    
+    <text x="14" y="65" class="code-attr">+ dbBinding: D1Database [env.DB]</text>
+    <text x="14" y="83" class="code-attr">+ replicaRegion: String [global-edge]</text>
+    <line x1="0" y1="95" x2="380" y2="95" stroke="#fed7aa" stroke-width="1" />
+    
+    <text x="14" y="117" class="code-meth">+ prepareStatement(sql: String): D1PreparedStatement</text>
+    <text x="14" y="137" class="code-meth">+ executeTransaction(batch: List&lt;Query&gt;): D1Result</text>
+    <text x="14" y="157" class="code-meth">+ syncReadReplicas(): Void</text>
+  </g>
+  <!-- Submission and Guide link to D1 Driver -->
+  <line x1="610" y1="670" x2="610" y2="870" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5,5" />
+  <line x1="610" y1="870" x2="660" y2="870" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#class-arrow)" />
+
+  <line x1="950" y1="690" x2="950" y2="780" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#class-arrow)" />
+
+</svg>

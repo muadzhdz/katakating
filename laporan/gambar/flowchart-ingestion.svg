@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: 'Inter', -apple-system, sans-serif; font-size: 18px; font-weight: 800; fill: #09090b; }
+      .subtitle { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; fill: #71717a; }
+      .step-box { fill: #ffffff; stroke: #e4e4e7; stroke-width: 1.5; rx: 8px; }
+      .step-active { fill: #fffaf5; stroke: #fdba74; stroke-width: 1.5; rx: 8px; }
+      .step-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #ea580c; }
+      .step-title { font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 700; fill: #09090b; }
+      .step-desc { font-family: 'Inter', sans-serif; font-size: 11px; fill: #52525b; line-height: 1.4; }
+      .arrow { stroke: #ea580c; stroke-width: 2; fill: none; stroke-linecap: round; }
+    </style>
+    <marker id="flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#ea580c" />
+    </marker>
+  </defs>
+
+  <rect width="1000" height="380" class="bg" />
+
+  <text x="40" y="38" class="title">FLOWCHART INGESTI DOKUMEN &amp; TIKET KURASI (KATAKATING)</text>
+  <text x="40" y="58" class="subtitle">// DARI DOKUMEN MENTAH MAHASISWA HINGGA TERBIT KE KATALOG PUBLIK</text>
+  <line x1="40" y1="72" x2="960" y2="72" stroke="#e4e4e7" stroke-width="1.5" />
+
+  <!-- STEP 1 -->
+  <rect x="40" y="100" width="195" height="230" class="step-box" />
+  <rect x="55" y="115" width="60" height="18" rx="3" fill="#ffedd5" />
+  <text x="62" y="128" class="step-num">TAHAP 01</text>
+  <text x="55" y="155" class="step-title">Universal Dropzone</text>
+  <text x="55" y="178" class="step-desc">Mahasiswa menyeret berkas</text>
+  <text x="55" y="196" class="step-desc">laporan lab ke browser.</text>
+  <text x="55" y="222" class="step-desc">• Microsoft Word (.docx)</text>
+  <text x="55" y="240" class="step-desc">• PDF Digital (.pdf)</text>
+  <text x="55" y="258" class="step-desc">• Notepad Teks (.txt)</text>
+  <text x="55" y="276" class="step-desc">• Markdown Naskah (.md)</text>
+  <rect x="55" y="295" width="100" height="20" rx="4" fill="#f4f4f5" />
+  <text x="62" y="309" font-family="monospace" font-size="10px" fill="#71717a">Drag &amp; Drop Client</text>
+
+  <!-- ARROW 1 -->
+  <path d="M 235 215 L 275 215" class="arrow" marker-end="url(#flow-arrow)" />
+
+  <!-- STEP 2 -->
+  <rect x="280" y="100" width="195" height="230" class="step-active" />
+  <rect x="295" y="115" width="60" height="18" rx="3" fill="#ffedd5" />
+  <text x="302" y="128" class="step-num">TAHAP 02</text>
+  <text x="295" y="155" class="step-title">Auto-Parser Sisi Klien</text>
+  <text x="295" y="178" class="step-desc">Ekstraksi biner langsung di</text>
+  <text x="295" y="196" class="step-desc">peramban tanpa unggah server.</text>
+  <text x="295" y="222" class="step-desc">• Mammoth.js konversi</text>
+  <text x="295" y="240" class="step-desc">  Word ke Markdown rapi.</text>
+  <text x="295" y="258" class="step-desc">• Regex ekstraksi metadata</text>
+  <text x="295" y="276" class="step-desc">  NIM, Judul, &amp; Ringkasan.</text>
+  <rect x="295" y="295" width="115" height="20" rx="4" fill="#ffedd5" />
+  <text x="302" y="309" font-family="monospace" font-size="10px" fill="#c2410c">ArrayBuffer Memory</text>
+
+  <!-- ARROW 2 -->
+  <path d="M 475 215 L 515 215" class="arrow" marker-end="url(#flow-arrow)" />
+
+  <!-- STEP 3 -->
+  <rect x="520" y="100" width="195" height="230" class="step-box" />
+  <rect x="535" y="115" width="60" height="18" rx="3" fill="#ffedd5" />
+  <text x="542" y="128" class="step-num">TAHAP 03</text>
+  <text x="535" y="155" class="step-title">Generate Tiket KTK</text>
+  <text x="535" y="178" class="step-desc">Mahasiswa validasi data,</text>
+  <text x="535" y="196" class="step-desc">sistem terbitkan tiket.</text>
+  <text x="535" y="222" class="step-desc">• Kode unik KTK-XXXXXX</text>
+  <text x="535" y="240" class="step-desc">• Dikirim ke Cloudflare API</text>
+  <text x="535" y="258" class="step-desc">• Staging ke D1 Submissions</text>
+  <text x="535" y="276" class="step-desc">• Status: pending_review</text>
+  <rect x="535" y="295" width="110" height="20" rx="4" fill="#f0f9ff" />
+  <text x="542" y="309" font-family="monospace" font-size="10px" fill="#0369a1">POST /api/submissions</text>
+
+  <!-- ARROW 3 -->
+  <path d="M 715 215 L 755 215" class="arrow" marker-end="url(#flow-arrow)" />
+
+  <!-- STEP 4 -->
+  <rect x="760" y="100" width="200" height="230" class="step-box" />
+  <rect x="775" y="115" width="60" height="18" rx="3" fill="#dcfce7" />
+  <text x="782" y="128" class="step-num" fill="#15803d">TAHAP 04</text>
+  <text x="775" y="155" class="step-title">Kurasi &amp; Terbit Publik</text>
+  <text x="775" y="178" class="step-desc">Review oleh Asisten Lab</text>
+  <text x="775" y="196" class="step-desc">melalui panel /admin.</text>
+  <text x="775" y="222" class="step-desc">• Verifikasi isi &amp; orisinalitas</text>
+  <text x="775" y="240" class="step-desc">• Disetujui ➔ Masuk tabel</text>
+  <text x="775" y="258" class="step-desc">  master guides D1</text>
+  <text x="775" y="276" class="step-desc">• Tayang di Web &amp; Graph</text>
+  <rect x="775" y="295" width="110" height="20" rx="4" fill="#dcfce7" />
+  <text x="782" y="309" font-family="monospace" font-size="10px" fill="#15803d">Live in Catalog</text>
+
+</svg>

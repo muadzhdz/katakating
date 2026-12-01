@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1050" width="1600" height="1050">
+  <defs>
+    <style>
+      .title { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; fill: #0f172a; }
+      .subtitle { font-family: 'Inter', sans-serif; font-size: 14px; fill: #64748b; }
+      .node-title { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .node-sub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #64748b; }
+      .artifact-title { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .artifact-desc { font-family: 'Inter', sans-serif; font-size: 11px; fill: #475569; }
+      .proto-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #ea580c; text-anchor: middle; }
+      .proto-sub { font-family: 'Inter', sans-serif; font-size: 10.5px; fill: #64748b; text-anchor: middle; }
+    </style>
+    <marker id="dep-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="dep-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ea580c" />
+    </marker>
+    <filter id="dep-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="25" y="25" width="1550" height="1000" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Header -->
+  <g transform="translate(60, 75)">
+    <rect x="0" y="0" width="8" height="38" rx="4" fill="#f97316" />
+    <text x="24" y="22" class="title">UML DEPLOYMENT &amp; CONFIGURATION DIAGRAM</text>
+    <text x="24" y="38" class="subtitle">Topologi Fisik &amp; Cloud Arsitektur Terdistribusi Serverless Edge KataKating</text>
+  </g>
+
+  <!-- NODE 1: Client Device Node (Left) -->
+  <g transform="translate(60, 160)" filter="url(#dep-shadow)">
+    <!-- 3D Node Header Isometric effect -->
+    <polygon points="0,0 20,-16 460,-16 440,0" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+    <polygon points="440,0 460,-16 460,764 440,780" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" />
+    <rect width="440" height="780" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+    
+    <g transform="translate(24, 28)">
+      <text x="0" y="0" class="node-sub">&lt;&lt;device&gt;&gt;</text>
+      <text x="0" y="20" class="node-title">Klien Mahasiswa (PC / Smartphone)</text>
+    </g>
+
+    <!-- Execution Environment: Web Browser -->
+    <g transform="translate(20, 70)">
+      <rect width="400" height="680" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="16" y="22" class="node-sub">&lt;&lt;execution environment&gt;&gt;</text>
+      <text x="16" y="40" font-family="'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">Modern Web Browser Engine</text>
+
+      <!-- Artifact 1: Astro Runtime -->
+      <g transform="translate(16, 65)">
+        <rect width="368" height="120" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+        <rect x="12" y="10" width="8" height="8" fill="#ea580c" />
+        <text x="26" y="18" class="node-sub">&lt;&lt;artifact&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Astro Partial Hydration Runtime</text>
+        <text x="12" y="58" class="artifact-desc">• Zero JS by default static HTML rendering</text>
+        <text x="12" y="76" class="artifact-desc">• Islands architecture untuk interaktivitas</text>
+        <text x="12" y="94" class="artifact-desc">• CSS Monokromatik &amp; Dark/Light Mode state</text>
+      </g>
+
+      <!-- Artifact 2: Mammoth.js Parser -->
+      <g transform="translate(16, 205)">
+        <rect width="368" height="125" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+        <rect x="12" y="10" width="8" height="8" fill="#0284c7" />
+        <text x="26" y="18" class="node-sub">&lt;&lt;artifact / library&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Mammoth.js Document Ingestion Engine</text>
+        <text x="12" y="58" class="artifact-desc">• Ekstraksi lokal biner berkas .docx (.zip/xml)</text>
+        <text x="12" y="76" class="artifact-desc">• Konversi heading, list, dan kode ke Markdown</text>
+        <text x="12" y="94" class="artifact-desc">• Menghilangkan kebutuhan server upload berat</text>
+      </g>
+
+      <!-- Artifact 3: Web Speech TTS -->
+      <g transform="translate(16, 350)">
+        <rect width="368" height="125" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+        <rect x="12" y="10" width="8" height="8" fill="#10b981" />
+        <text x="26" y="18" class="node-sub">&lt;&lt;artifact / api&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Web Speech Synthesis API</text>
+        <text x="12" y="58" class="artifact-desc">• Sintesis suara berbasis browser lokal</text>
+        <text x="12" y="76" class="artifact-desc">• Rate speed control (0.8x - 1.25x)</text>
+        <text x="12" y="94" class="artifact-desc">• Floating audio mini-player controller</text>
+      </g>
+
+      <!-- Artifact 4: Interactive Knowledge Graph -->
+      <g transform="translate(16, 495)">
+        <rect width="368" height="155" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+        <rect x="12" y="10" width="8" height="8" fill="#6366f1" />
+        <text x="26" y="18" class="node-sub">&lt;&lt;artifact / canvas&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Cytoscape / Interactive Canvas Graph</text>
+        <text x="12" y="58" class="artifact-desc">• Render visual 14 simpul rumpun keilmuan</text>
+        <text x="12" y="76" class="artifact-desc">• Force-directed physics calculation di GPU klien</text>
+        <text x="12" y="94" class="artifact-desc">• Interaksi zoom, pan, lock, dan relasi prasyarat</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- PROTOCOL 1 (Client to Cloudflare Pages PoP) -->
+  <path d="M 500 310 L 630 310" fill="none" stroke="#0f172a" stroke-width="2.5" marker-end="url(#dep-arrow)" />
+  <rect x="510" y="275" width="110" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="565" y="293" class="proto-title" fill="#0f172a">HTTP/3 (QUIC)</text>
+  <text x="565" y="303" class="proto-sub">Port 443 / TLS 1.3</text>
+
+  <!-- PROTOCOL 2 (Client to Cloudflare Functions API) -->
+  <path d="M 500 590 L 630 590" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#dep-arrow-orange)" />
+  <rect x="505" y="555" width="120" height="30" rx="4" fill="#fff7ed" stroke="#fed7aa" />
+  <text x="565" y="573" class="proto-title">REST / JSON</text>
+  <text x="565" y="583" class="proto-sub">POST /api/submissions</text>
+
+  <!-- NODE 2: Cloudflare Global Anycast Edge Network (Middle) -->
+  <g transform="translate(630, 160)" filter="url(#dep-shadow)">
+    <!-- 3D Node Header Isometric effect -->
+    <polygon points="0,0 20,-16 480,-16 460,0" fill="#fed7aa" stroke="#fdba74" stroke-width="1.5" />
+    <polygon points="460,0 480,-16 480,764 460,780" fill="#fdba74" stroke="#f97316" stroke-width="1.5" />
+    <rect width="460" height="780" rx="4" fill="#ffffff" stroke="#f97316" stroke-width="2" />
+
+    <g transform="translate(24, 28)">
+      <text x="0" y="0" class="node-sub" fill="#ea580c">&lt;&lt;cloud edge infrastructure&gt;&gt;</text>
+      <text x="0" y="20" class="node-title" fill="#9a3412">Cloudflare Global Edge Anycast Network</text>
+    </g>
+
+    <!-- Sub-Node A: Pages Edge CDN Host -->
+    <g transform="translate(20, 70)">
+      <rect width="420" height="290" rx="6" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.5" />
+      <text x="16" y="22" class="node-sub" fill="#ea580c">&lt;&lt;execution environment / static host&gt;&gt;</text>
+      <text x="16" y="42" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#7c2d12">Cloudflare Pages CDN Edge Node</text>
+
+      <g transform="translate(16, 60)">
+        <rect width="388" height="95" rx="6" fill="#ffffff" stroke="#fed7aa" />
+        <text x="12" y="20" class="node-sub">&lt;&lt;component / asset cache&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Katalog Statis Terkompilasi (SSG)</text>
+        <text x="12" y="58" class="artifact-desc">• 300+ Edge Data Centers di seluruh dunia</text>
+        <text x="12" y="76" class="artifact-desc">• HTML, Tailwind CSS, &amp; aset terkompresi Brotli</text>
+      </g>
+
+      <g transform="translate(16, 170)">
+        <rect width="388" height="95" rx="6" fill="#ffffff" stroke="#fed7aa" />
+        <text x="12" y="20" class="node-sub">&lt;&lt;component / download templates&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Paket Berkas Unduhan Akademik</text>
+        <text x="12" y="58" class="artifact-desc">• Template laporan praktikum (.docx / .md)</text>
+        <text x="12" y="76" class="artifact-desc">• Panduan sitasi IEEE dan APA standar Boash</text>
+      </g>
+    </g>
+
+    <!-- Sub-Node B: Pages Functions Compute (V8 Isolates) -->
+    <g transform="translate(20, 390)">
+      <rect width="420" height="360" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="16" y="22" class="node-sub" fill="#0284c7">&lt;&lt;serverless compute environment&gt;&gt;</text>
+      <text x="16" y="42" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#0c4a6e">Cloudflare Pages Functions (V8 Isolates)</text>
+
+      <g transform="translate(16, 60)">
+        <rect width="388" height="85" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+        <text x="12" y="20" class="node-sub">&lt;&lt;component / api router&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Ingestion API (/api/submissions)</text>
+        <text x="12" y="58" class="artifact-desc">• Validasi payload JSON &amp; frontmatter schema</text>
+        <text x="12" y="74" class="artifact-desc">• Zero cold-start (&lt; 5 ms startup time)</text>
+      </g>
+
+      <g transform="translate(16, 160)">
+        <rect width="388" height="85" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+        <text x="12" y="20" class="node-sub">&lt;&lt;component / service&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">Ticket Generator Engine</text>
+        <text x="12" y="58" class="artifact-desc">• Format unik KTK-[TIMESTAMP_BASE36]</text>
+        <text x="12" y="74" class="artifact-desc">• Hashing integritas naskah SHA-256</text>
+      </g>
+
+      <g transform="translate(16, 260)">
+        <rect width="388" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+        <text x="12" y="20" class="node-sub">&lt;&lt;component / security&gt;&gt;</text>
+        <text x="12" y="38" class="artifact-title">CORS Guard &amp; Rate Limiting Edge</text>
+        <text x="12" y="58" class="artifact-desc">• Proteksi anti-spam pengajuan dokumen</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- PROTOCOL 3 (Edge Functions to D1 Storage Cluster) -->
+  <path d="M 1090 570 L 1210 570" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#dep-arrow-orange)" />
+  <rect x="1100" y="535" width="100" height="30" rx="4" fill="#fff7ed" stroke="#fed7aa" />
+  <text x="1150" y="553" class="proto-title">env.DB</text>
+  <text x="1150" y="563" class="proto-sub">In-Process Binding</text>
+
+  <!-- NODE 3: Cloudflare D1 Storage Node (Right) -->
+  <g transform="translate(1210, 160)" filter="url(#dep-shadow)">
+    <!-- 3D Node Header Isometric effect -->
+    <polygon points="0,0 20,-16 350,-16 330,0" fill="#bbf7d0" stroke="#86efac" stroke-width="1.5" />
+    <polygon points="330,0 350,-16 350,764 330,780" fill="#86efac" stroke="#16a34a" stroke-width="1.5" />
+    <rect width="330" height="780" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+
+    <g transform="translate(20, 28)">
+      <text x="0" y="0" class="node-sub" fill="#15803d">&lt;&lt;cloud database cluster&gt;&gt;</text>
+      <text x="0" y="20" class="node-title" fill="#14532d">Cloudflare D1 Storage Engine</text>
+    </g>
+
+    <!-- Execution Environment: Distributed SQLite -->
+    <g transform="translate(16, 70)">
+      <rect width="298" height="680" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+      <text x="14" y="22" class="node-sub" fill="#15803d">&lt;&lt;database system&gt;&gt;</text>
+      <text x="14" y="42" font-family="'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#14532d">Serverless SQLite Engine</text>
+
+      <!-- Table 1: Guides -->
+      <g transform="translate(14, 65)">
+        <rect width="270" height="135" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+        <rect x="10" y="10" width="8" height="8" fill="#16a34a" />
+        <text x="24" y="18" class="node-sub">&lt;&lt;table artifact&gt;&gt;</text>
+        <text x="10" y="38" class="artifact-title">guides (Naskah Terbit)</text>
+        <text x="10" y="58" class="artifact-desc">• id (TEXT PRIMARY KEY)</text>
+        <text x="10" y="74" class="artifact-desc">• title, category, prodi</text>
+        <text x="10" y="90" class="artifact-desc">• content (Markdown Text)</text>
+        <text x="10" y="106" class="artifact-desc">• views_count, published_at</text>
+        <text x="10" y="122" class="artifact-desc">• INDEX on category, prodi</text>
+      </g>
+
+      <!-- Table 2: Submissions -->
+      <g transform="translate(14, 215)">
+        <rect width="270" height="145" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+        <rect x="10" y="10" width="8" height="8" fill="#ea580c" />
+        <text x="24" y="18" class="node-sub">&lt;&lt;table artifact&gt;&gt;</text>
+        <text x="10" y="38" class="artifact-title">submissions (Antrean)</text>
+        <text x="10" y="58" class="artifact-desc">• id (KTK-XXXX PRIMARY KEY)</text>
+        <text x="10" y="74" class="artifact-desc">• title, author_name, nim</text>
+        <text x="10" y="90" class="artifact-desc">• status (pending|approved|rejected)</text>
+        <text x="10" y="106" class="artifact-desc">• raw_payload, parsed_markdown</text>
+        <text x="10" y="122" class="artifact-desc">• submitted_at, reviewed_at</text>
+      </g>
+
+      <!-- Table 3: Profiles & Likes -->
+      <g transform="translate(14, 375)">
+        <rect width="270" height="120" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+        <rect x="10" y="10" width="8" height="8" fill="#3b82f6" />
+        <text x="24" y="18" class="node-sub">&lt;&lt;table artifact&gt;&gt;</text>
+        <text x="10" y="38" class="artifact-title">profiles &amp; interactions</text>
+        <text x="10" y="58" class="artifact-desc">• profiles (nim, name, role)</text>
+        <text x="10" y="74" class="artifact-desc">• guide_likes (guide_id, user_id)</text>
+        <text x="10" y="90" class="artifact-desc">• bookmarks (guide_id, user_id)</text>
+      </g>
+
+      <!-- Replication info -->
+      <g transform="translate(14, 510)">
+        <rect width="270" height="135" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+        <text x="10" y="22" class="node-sub">&lt;&lt;replication strategy&gt;&gt;</text>
+        <text x="10" y="42" class="artifact-title">Replikasi Serverless</text>
+        <text x="10" y="62" class="artifact-desc">• Single Primary Leader di APAC</text>
+        <text x="10" y="78" class="artifact-desc">• Global Read Replicas di edge</text>
+        <text x="10" y="94" class="artifact-desc">• Waktu kueri baca: &lt; 5 ms</text>
+        <text x="10" y="110" class="artifact-desc">• Otomatis snapshot &amp; time travel</text>
+      </g>
+    </g>
+  </g>
+
+</svg>
